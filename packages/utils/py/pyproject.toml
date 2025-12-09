@@ -1,0 +1,19 @@
+# packages/utils/py/pyproject.toml
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uap-utils"
+version = "0.0.1"
+dependencies = [
+  "uap-sdk @ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py",
+  "pydantic>=2.0"
+]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["uap_utils"]
+
+[tool.setuptools.package-dir]
+uap_utils = "uap_utils"

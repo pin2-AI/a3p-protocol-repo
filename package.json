@@ -1,0 +1,29 @@
+{
+  "name": "uap-monorepo",
+  "private": true,
+  "version": "0.0.0",
+  "workspaces": [
+    "packages/",
+    "packages/adapters/*",
+    "apps/uap-node-server",
+    "apps/uap-demo-ui"
+  ],
+  "scripts": {
+    "bootstrap": "pnpm install",
+    "clean": "pnpm -w rimraf node_modules pnpm-lock.yaml && pnpm -w rimraf packages/*/node_modules apps/*/node_modules",
+    "build": "pnpm -w -r run build",
+    "test": "pnpm -w -r run test",
+    "lint": "pnpm -w -r run lint",
+    "format": "pnpm -w -r run format",
+    "typecheck": "pnpm -w -r run typecheck",
+    "start:demo": "pnpm --filter uap-demo-ui start"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.1",
+    "rimraf": "^5.0.0",
+    "typescript": "^5.9.3"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}

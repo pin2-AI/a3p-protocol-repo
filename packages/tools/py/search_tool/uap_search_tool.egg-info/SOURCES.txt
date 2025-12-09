@@ -1,0 +1,7 @@
+pyproject.toml
+tool.py
+uap_search_tool.egg-info/PKG-INFO
+uap_search_tool.egg-info/SOURCES.txt
+uap_search_tool.egg-info/dependency_links.txt
+uap_search_tool.egg-info/requires.txt
+uap_search_tool.egg-info/top_level.txt

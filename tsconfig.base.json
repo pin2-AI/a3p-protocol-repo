@@ -1,0 +1,26 @@
+{
+  "compilerOptions": {
+    "target": "ES2020",
+    "lib": ["ES2020", "DOM"],
+    "module": "ESNext",
+    "moduleResolution": "Node",
+    "strict": true,
+    "declaration": true,
+    "resolveJsonModule": true,
+    "esModuleInterop": true,
+    "skipLibCheck": true,
+    "forceConsistentCasingInFileNames": true,
+    "allowSyntheticDefaultImports": true,
+    "baseUrl": ".",
+    "paths": {
+      "@uap/protocol": ["packages/protocol/dist"],
+      "@uap/sdk-js": ["packages/sdk-js/dist"],
+      "@uap/logger": ["packages/utils/ts/logger/dist"],
+      "@uap/event-helpers": ["packages/utils/ts/event-helpers/dist"],
+      "@uap/file-tool": ["packages/tools/ts/file-tool/dist"],
+      "@uap/search-tool": ["packages/tools/ts/search-tool/dist"],
+      "@uap/*": ["packages/adapters/ts/*/dist"],
+      "@uap/node-server":["packages/node-server/dist"]
+    }
+  }
+}

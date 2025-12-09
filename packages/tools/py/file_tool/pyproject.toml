@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uap-file-tool"
+version = "0.0.1"
+dependencies = [
+  "uap-sdk @ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py"
+]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+packages = ["file_tool"]
+
+[tool.setuptools.package-dir]
+file_tool = "file_tool"

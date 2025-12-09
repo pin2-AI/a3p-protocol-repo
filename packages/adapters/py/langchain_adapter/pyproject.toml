@@ -1,0 +1,19 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uap-langchain-adapter"
+version = "0.0.1"
+dependencies = [
+  "uap-sdk @ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py",    # your python sdk
+  "langchain"
+]
+requires-python = ">=3.10"
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["langchain_adapter*"]

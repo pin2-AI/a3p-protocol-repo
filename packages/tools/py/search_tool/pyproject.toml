@@ -1,0 +1,11 @@
+[build-system]
+requires = ["setuptools", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uap-search-tool"
+version = "0.0.1"
+dependencies = [
+  "uap-sdk @ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py"
+]
+requires-python = ">=3.10"

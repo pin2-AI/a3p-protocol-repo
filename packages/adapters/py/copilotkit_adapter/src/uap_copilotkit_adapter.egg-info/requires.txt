@@ -1,0 +1,1 @@
+uap-sdk@ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py

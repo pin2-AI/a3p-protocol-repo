@@ -1,0 +1,25 @@
+{
+  "name": "@uap/sdk-js",
+  "version": "0.0.1",
+  "private": false,
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "clean": "rimraf dist",
+    "test": "echo \"No tests yet\""
+  },
+  "dependencies": {
+    "@uap/protocol": "workspace:*"
+  },
+  "devDependencies": {
+    "typescript": "^5.4.0",
+    "@types/node": "^20.11.0",
+    "@types/ws": "^8.5.10",
+    "rimraf": "^5.0.0"
+  }
+}

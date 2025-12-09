@@ -1,0 +1,19 @@
+packages:
+  # Protocol + SDK
+  - "packages/protocol"
+  - "packages/sdk-js"
+  - "packages/sdk-react"
+
+  # Utils
+  - "packages/utils/ts/logger"
+  - "packages/utils/ts/event-helpers"
+
+  # Tools (JS + Python)
+  - "packages/tools/ts/*"
+
+  # Adapters TS
+  - "packages/adapters/ts/*"
+
+  # Apps
+  - "apps/uap-node-server"
+  - "apps/uap-demo-ui"

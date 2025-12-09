@@ -1,0 +1,8 @@
+pyproject.toml
+src/autogen_adapter/__init__.py
+src/autogen_adapter/adapter.py
+src/uap_autogen_adapter.egg-info/PKG-INFO
+src/uap_autogen_adapter.egg-info/SOURCES.txt
+src/uap_autogen_adapter.egg-info/dependency_links.txt
+src/uap_autogen_adapter.egg-info/requires.txt
+src/uap_autogen_adapter.egg-info/top_level.txt

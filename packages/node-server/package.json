@@ -1,0 +1,28 @@
+{
+  "name": "@uap/node-server",
+  "version": "0.0.1",
+  "description": "Universal Agent Protocol WebSocket + EventBus Node Server",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "bin": {
+    "uap-node-server": "dist/cli.js"
+  },
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "start": "node dist/cli.js",
+    "dev": "ts-node src/server.ts"
+  },
+  "dependencies": {
+    "express": "^4.19.2",
+    "ws": "^8.15.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.3.3",
+    "@types/node": "^20.11.0",
+    "@types/express": "^4.17.21",
+    "@types/ws": "^8.5.8"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}

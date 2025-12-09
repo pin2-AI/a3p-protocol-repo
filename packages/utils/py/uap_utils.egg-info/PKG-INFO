@@ -1,0 +1,6 @@
+Metadata-Version: 2.4
+Name: uap-utils
+Version: 0.0.1
+Requires-Python: >=3.10
+Requires-Dist: uap-sdk@ file:///D:/NEW_PROJECTS/UAP(Universal%20Agent%20Protocol)/a3p-protocol-repo/packages/sdk-py
+Requires-Dist: pydantic>=2.0

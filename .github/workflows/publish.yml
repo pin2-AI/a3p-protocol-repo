@@ -1,0 +1,64 @@
+name: Publish packages
+
+on:
+  push:
+    tags:
+      - 'v*'   # publish when a tag like v1.0.0 is pushed
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      packages: write
+      id-token: write
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 18
+          registry-url: 'https://registry.npmjs.org'
+          cache: 'pnpm'
+
+      - name: Enable corepack / pnpm
+        run: corepack enable && corepack prepare pnpm@latest --activate
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build packages
+        run: pnpm build
+
+      - name: Publish JS packages to npm
+        if: contains(github.ref, 'refs/tags/v')
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+        run: |
+          # Example: publish all packages that are not private.
+          # You may want to publish selected packages instead of everything.
+          pnpm -w -r publish --workspace-concurrency 4 --access public
+
+      - name: Setup Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.10'
+
+      - name: Build and Publish Python packages
+        if: contains(github.ref, 'refs/tags/v')
+        env:
+          PYPI_USERNAME: ${{ secrets.PYPI_USERNAME }}
+          PYPI_PASSWORD: ${{ secrets.PYPI_PASSWORD }}
+        run: |
+          # Example: locate python packages and publish each (adjust paths as needed).
+          # This is a placeholder — adapt to your Python packaging tool (poetry/flit/setuptools).
+          for d in $(ls -d packages/*/ | grep -E "sdk-py|uap-py" || true); do
+            echo "Publishing Python package in $d"
+            cd $d
+            python -m pip install --upgrade build twine
+            python -m build
+            python -m twine upload --non-interactive -u "$PYPI_USERNAME" -p "$PYPI_PASSWORD" dist/*
+            cd - || exit
+          done

@@ -1,0 +1,9 @@
+pyproject.toml
+src/uap/__init__.py
+src/uap/client.py
+src/uap/models.py
+src/uap_sdk.egg-info/PKG-INFO
+src/uap_sdk.egg-info/SOURCES.txt
+src/uap_sdk.egg-info/dependency_links.txt
+src/uap_sdk.egg-info/requires.txt
+src/uap_sdk.egg-info/top_level.txt
